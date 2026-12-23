@@ -8,13 +8,13 @@ version = "0.2.0"
 description = "Search Pinterest by keyword, browse a local image wall, and download pin images via Pinterest's internal web endpoints."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "olliE" }]
 dependencies = ["requests>=2.28", "flask>=3.0"]
 keywords = ["pinterest", "scraper", "images", "download", "gallery"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
 ]
 

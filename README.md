@@ -70,21 +70,42 @@ Search Pinterest by keyword, browse a full image wall, inspect every pin (tags, 
 
 ## Install
 
-Requires **Python 3.9+**.
+Requires **Python 3.9+**. Dependencies: `requests`, `flask`. That's it.
+
+**Install it like a normal Python package** (recommended — works from anywhere):
 
 ```bash
 git clone https://github.com/4xrose/pin_reaper.git
 cd pin_reaper
-pip install -r requirements.txt
-```
-
-or install the package (this also gives you the `pinscrape` command):
-
-```bash
 pip install .
 ```
 
-Dependencies: `requests`, `flask`. That's it.
+That puts `pinscrape` on your `PATH` and makes `import pinscrape` work from any directory, in any script, virtualenv or Jupyter notebook. The web UI's HTML/CSS/JS is bundled inside the package, so `pinscrape web` works from anywhere too.
+
+**Or build a wheel once and install/copy that file anywhere:**
+
+```bash
+pip install build
+python -m build               # creates dist/pinscrape-0.2.0-py3-none-any.whl (+ .tar.gz source)
+pip install dist/pinscrape-0.2.0-py3-none-any.whl
+```
+
+The wheel is pure Python with zero platform-specific code — copy it to another machine (or upload it to any private index) and `pip install pinscrape-0.2.0-py3-none-any.whl` reproduces the same install there. The built artifacts for this version are in `dist/`.
+
+**Just the library, no install** (for one-off scripts):
+
+```bash
+pip install -r requirements.txt
+# then either run from the repo folder, or add it to PYTHONPATH:
+#   set PYTHONPATH=C:\path\to\pin_reaper
+```
+
+Verify an install from any directory:
+
+```bash
+python -c "import pinscrape; print(pinscrape.__file__, pinscrape.__version__)"
+pinscrape --help
+```
 
 ---
 
