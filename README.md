@@ -64,7 +64,7 @@ Search Pinterest by keyword, browse a full image wall, inspect every pin (tags, 
 - Session bootstrap (cookies + live `X-APP-VERSION`) and automatic session refresh when Pinterest rotates it.
 - Retries with exponential backoff, jitter, and `Retry-After` support; configurable rate limiting.
 - Typed error hierarchy (`NotFoundError`, `RateLimitError`, `TransportError`, `ResourceError`, …).
-- Fully offline test-suite (39 tests, 9 live tests that skip when offline).
+- 42 tests: 35 fully offline, plus 7 live end-to-end tests that skip themselves when Pinterest isn't reachable.
 
 ---
 
