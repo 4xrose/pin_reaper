@@ -1,0 +1,47 @@
+{
+  "name": "pinreap",
+  "version": "0.1.0",
+  "description": "Search Pinterest by keyword, browse a local image wall, and download pin images via Pinterest's internal web endpoints. Library, CLI and local web UI with zero dependencies.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./server": "./src/server.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "pinreap": "./src/cli.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:offline": "node --test test/unit.test.js test/server.test.js",
+    "web": "node src/cli.js web"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "pinterest",
+    "pinreap",
+    "scraper",
+    "images",
+    "download",
+    "gallery",
+    "pins"
+  ],
+  "author": "olliE",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/4xrose/pin_reaper.git"
+  },
+  "homepage": "https://github.com/4xrose/pin_reaper#readme",
+  "bugs": {
+    "url": "https://github.com/4xrose/pin_reaper/issues"
+  }
+}

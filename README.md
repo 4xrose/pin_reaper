@@ -87,6 +87,16 @@ pip install pin-reaper
 pip install "git+https://github.com/4xrose/pin_reaper.git"
 ```
 
+**Node.js instead of Python?** The same client, CLI and PIN REAPER web UI ship as a zero-dependency npm package in [`node/`](node/) — see [node/README.md](node/README.md):
+
+```bash
+npm install pinreap        # once published (see node/PUBLISHING.md)
+npx pinreap web            # local web UI
+npx pinreap search "cyberpunk city" -n 20
+```
+
+or from this repo: `npm install -g ./node`.
+
 **Or install it from a clone** (works from anywhere):
 
 ```bash
