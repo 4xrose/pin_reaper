@@ -1,0 +1,71 @@
+# Builds the wheel + sdist, runs the tests, and publishes to PyPI when a
+# GitHub Release is published. Uses PyPI Trusted Publishing (OIDC) — no API
+# token is stored in this repository.
+#
+# One-time setup on PyPI (see PUBLISHING.md):
+#   https://pypi.org/manage/account/publishing/  →  add a pending publisher:
+#     Project name: pin-reaper
+#     Owner:        4xrose
+#     Repository:   pin_reaper
+#     Workflow:     publish.yml
+#     Environment:  pypi
+
+name: publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PINSCRAPE_SKIP_LIVE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the package
+        run: python -m pip install --upgrade pip && python -m pip install -e .
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel and source distribution
+        run: python -m pip install build && python -m build
+      - name: Check the wheel installs and imports
+        run: |
+          python -m venv /tmp/check
+          /tmp/check/bin/pip install dist/*.whl
+          /tmp/check/bin/python -c "import pinscrape; print(pinscrape.__file__)"
+          /tmp/check/bin/pinscrape --help > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

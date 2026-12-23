@@ -9,6 +9,7 @@ when the network (or Pinterest) is unavailable. Run with::
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -138,6 +139,8 @@ class OfflineUnitTests(unittest.TestCase):
 
 
 def _network_available() -> bool:
+    if os.environ.get("PINSCRAPE_SKIP_LIVE") == "1":
+        return False
     try:
         import requests
 

@@ -72,7 +72,22 @@ Search Pinterest by keyword, browse a full image wall, inspect every pin (tags, 
 
 Requires **Python 3.9+**. Dependencies: `requests`, `flask`. That's it.
 
-**Install it like a normal Python package** (recommended — works from anywhere):
+**From PyPI** (once the maintainer publishes a release — see [PUBLISHING.md](PUBLISHING.md)):
+
+```bash
+pip install pin-reaper
+```
+
+> The PyPI distribution is called **`pin-reaper`** because the name `pinscrape` is already used by an unrelated
+> project. The import name is still `import pinscrape` and the command is still `pinscrape`.
+
+**Straight from GitHub** (works right now):
+
+```bash
+pip install "git+https://github.com/4xrose/pin_reaper.git"
+```
+
+**Or install it from a clone** (works from anywhere):
 
 ```bash
 git clone https://github.com/4xrose/pin_reaper.git
@@ -86,11 +101,11 @@ That puts `pinscrape` on your `PATH` and makes `import pinscrape` work from any 
 
 ```bash
 pip install build
-python -m build               # creates dist/pinscrape-0.2.0-py3-none-any.whl (+ .tar.gz source)
-pip install dist/pinscrape-0.2.0-py3-none-any.whl
+python -m build               # creates dist/pin_reaper-0.2.0-py3-none-any.whl (+ .tar.gz source)
+pip install dist/pin_reaper-0.2.0-py3-none-any.whl
 ```
 
-The wheel is pure Python with zero platform-specific code — copy it to another machine (or upload it to any private index) and `pip install pinscrape-0.2.0-py3-none-any.whl` reproduces the same install there. The built artifacts for this version are in `dist/`.
+The wheel is pure Python with zero platform-specific code — copy it to another machine (or upload it to any private index) and `pip install pin_reaper-0.2.0-py3-none-any.whl` reproduces the same install there. The built artifacts for this version are in `dist/`.
 
 **Just the library, no install** (for one-off scripts):
 
@@ -404,6 +419,8 @@ pinscrape/
 │   └── web/             index.html · app.css · app.js · favicon.svg (no build step)
 ├── tests/               offline + live tests
 ├── docs/screenshots/    UI screenshots
+├── .github/workflows/   publish.yml (tests → build → PyPI trusted publishing)
+├── PUBLISHING.md        how to release to PyPI
 ├── requirements.txt
 ├── pyproject.toml
 └── LICENSE

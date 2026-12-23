@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pinscrape"
+name = "pin-reaper"
 version = "0.2.0"
 description = "Search Pinterest by keyword, browse a local image wall, and download pin images via Pinterest's internal web endpoints."
 readme = "README.md"
@@ -16,6 +16,9 @@ keywords = ["pinterest", "scraper", "images", "download", "gallery"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Operating System :: OS Independent",
+  "Environment :: Console",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Multimedia :: Graphics",
 ]
 
 [project.scripts]
@@ -23,6 +26,9 @@ pinscrape = "pinscrape.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/4xrose/pin_reaper"
+Source = "https://github.com/4xrose/pin_reaper"
+Issues = "https://github.com/4xrose/pin_reaper/issues"
+Changelog = "https://github.com/4xrose/pin_reaper/releases"
 
 [tool.setuptools]
 packages = ["pinscrape"]
