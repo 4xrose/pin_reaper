@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PIN REAPER — Pinterest search &amp; download</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script id="pin-config" type="application/json">{"token":"__PINSCRAPE_TOKEN__"}</script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="brand" type="button" title="Home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3C9 3 4 8 4 14.5c0 4 2.2 7 5.2 8.3.3.1.6 0 .7-.3l.9-3c.1-.3 0-.5-.2-.7-.9-1-1.5-2.4-1.5-4 0-4 3.1-7.2 7.2-7.2 3.9 0 6.3 2.5 6.3 6 0 4.3-1.9 7.4-4.4 7.4-1.4 0-2.4-1.1-2.1-2.5l.9-3.5c.2-.9.3-1.8.3-2.4 0-1.1-.6-1.9-1.8-1.9-1.6 0-2.8 1.6-2.8 3.7 0 1.3.4 2.1.4 2.1s-1.5 6.2-1.8 7.4c-.3 1.5-.2 3.3-.1 4.5 0 .3.4.4.5.1.6-1.4 1.5-3.4 1.9-4.6.1-.5.7-2.5.7-2.5.4.7 1.5 1.3 2.7 1.3 3.6 0 6.3-3.3 6.3-7.8C23.4 6.9 20.2 3 16 3z"/>
+      </svg>
+      <span class="brand-text">PIN <b>REAPER</b></span>
+    </button>
+
+    <form class="searchbar" id="search-form" role="search" autocomplete="off">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search-input" name="q" type="search" maxlength="200" spellcheck="false"
+             placeholder="Search Pinterest…  ( / to focus )" aria-label="Search Pinterest">
+      <ul id="suggestions" class="suggestions" hidden></ul>
+      <button type="submit" class="btn primary" id="search-btn">Search</button>
+    </form>
+
+    <nav class="top-actions" aria-label="Main">
+      <label class="size-pick" title="Default download size">
+        <span class="size-label">Size</span>
+        <select id="size-select" aria-label="Default download size">
+          <option value="orig">Original</option>
+          <option value="736x">736x</option>
+          <option value="474x">474x</option>
+          <option value="236x">236x</option>
+        </select>
+      </label>
+      <button class="btn ghost" id="nav-saved" type="button">Saved <span class="pill" id="saved-count">0</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Home -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <p class="eyebrow">LOCAL · PRIVATE · KEYWORD SEARCH</p>
+        <h1>Find it. See it. <span>Reap it.</span></h1>
+        <p class="lede">Search Pinterest by keyword, browse a full image wall, open any pin for its tags,
+          creator, board, upload date and stats, then hop straight into related pins. Save the ones you want
+          to a folder on this machine.</p>
+        <form class="hero-search" id="hero-form" role="search" autocomplete="off">
+          <input id="hero-input" type="search" maxlength="200" spellcheck="false" placeholder="Try “dark fantasy art”, “neon city wallpaper”, “cottagecore”…" aria-label="Search Pinterest">
+          <button class="btn primary big" type="submit">Search</button>
+        </form>
+        <div class="chip-row" id="trending-chips">
+          <button class="chip" type="button" data-q="dark fantasy art">dark fantasy art</button>
+          <button class="chip" type="button" data-q="cyberpunk city">cyberpunk city</button>
+          <button class="chip" type="button" data-q="cottagecore">cottagecore</button>
+          <button class="chip" type="button" data-q="character design">character design</button>
+          <button class="chip" type="button" data-q="wallpaper 4k">wallpaper 4k</button>
+          <button class="chip" type="button" data-q="tattoo sketch">tattoo sketch</button>
+        </div>
+      </div>
+
+      <section class="home-block" id="recent-block" hidden>
+        <div class="block-head">
+          <h2>Recently viewed</h2>
+          <button class="btn tiny ghost" id="clear-recent" type="button">Clear</button>
+        </div>
+        <div class="masonry compact" id="recent-grid"></div>
+      </section>
+
+      <section class="home-block">
+        <div class="block-head"><h2>How it works</h2></div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="f-num">01</span>
+            <h3>Search the wall</h3>
+            <p>Type any keyword. Results stream into a scrollable image wall and keep loading as you scroll —
+              no logging in, no API keys, just the public Pinterest feed.</p>
+          </article>
+          <article class="feature">
+            <span class="f-num">02</span>
+            <h3>Open a pin</h3>
+            <p>Every card opens a detail sheet with the full-size preview, title, description, topic tags,
+              the creator's profile card, source board, upload time, dimensions, color, saves and shares.</p>
+          </article>
+          <article class="feature">
+            <span class="f-num">03</span>
+            <h3>Follow the thread</h3>
+            <p>Related pins load right under the open pin. Click one to jump to it, or open the creator's
+              profile to browse their boards and pins.</p>
+          </article>
+          <article class="feature">
+            <span class="f-num">04</span>
+            <h3>Keep what you like</h3>
+            <p>Pick a size (original, 736, 474, 236) and save the image into your local library.
+              Everything is stored on this computer only.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- Browse (search results, board, user) -->
+    <section id="view-browse" class="view" hidden>
+      <div class="browse-head">
+        <button class="btn ghost" id="back-btn" type="button" hidden>← Back</button>
+        <div class="browse-title-wrap">
+          <h1 id="browse-title" class="browse-title"></h1>
+          <p id="browse-sub" class="muted"></p>
+        </div>
+        <div class="browse-tools">
+          <button class="btn ghost" id="select-mode-btn" type="button" hidden>Select</button>
+        </div>
+      </div>
+      <div id="browse-status" class="status" hidden></div>
+      <div id="grid" class="masonry"></div>
+      <div id="load-more-wrap" class="load-more-wrap" hidden>
+        <button class="btn" id="load-more" type="button">Load more</button>
+        <span class="muted tiny" id="load-state"></span>
+      </div>
+      <div id="sentinel" aria-hidden="true"></div>
+    </section>
+
+    <!-- Saved library -->
+    <section id="view-saved" class="view" hidden>
+      <div class="browse-head">
+        <div class="browse-title-wrap">
+          <h1 class="browse-title">Saved on this machine</h1>
+          <p class="muted" id="saved-sub"></p>
+        </div>
+        <div class="browse-tools">
+          <button class="btn ghost" id="saved-refresh" type="button">Refresh</button>
+        </div>
+      </div>
+      <div id="saved-grid" class="masonry"></div>
+      <div id="saved-empty" class="empty" hidden>
+        <p>Nothing saved yet.</p>
+        <p class="muted">Open any pin and hit <b>Download</b> — it lands in your local library folder.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pin detail overlay -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-backdrop" id="overlay-backdrop"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="d-title">
+      <div class="sheet-top">
+        <button class="btn ghost" id="d-back" type="button" hidden>← Previous pin</button>
+        <div class="sheet-top-right">
+          <button class="icon-btn" id="d-prev" type="button" title="Previous result (←)" aria-label="Previous result">‹</button>
+          <button class="icon-btn" id="d-next" type="button" title="Next result (→)" aria-label="Next result">›</button>
+          <button class="icon-btn close" id="d-close" type="button" title="Close (Esc)" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="sheet-body">
+        <div class="detail-grid">
+          <div class="detail-media">
+            <div class="media-frame" id="d-frame">
+              <img id="d-img" alt="" decoding="async">
+              <div class="media-loading" id="d-loading">Loading image…</div>
+            </div>
+            <div class="media-bar">
+              <div class="size-chips" id="d-sizes" role="group" aria-label="Image size"></div>
+              <div class="media-actions">
+                <button class="btn primary" id="d-download" type="button">Download</button>
+                <button class="btn" id="d-open" type="button">Open original ↗</button>
+                <button class="btn ghost" id="d-copy" type="button">Copy image URL</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="detail-info" aria-live="polite">
+            <header class="detail-head">
+              <h2 id="d-title" class="detail-title"></h2>
+              <p id="d-desc" class="detail-desc"></p>
+            </header>
+            <div class="stat-row" id="d-stats"></div>
+            <section class="info-block">
+              <h3 class="info-h">Topic tags</h3>
+              <div class="tag-row" id="d-tags"></div>
+            </section>
+            <section class="info-block">
+              <h3 class="info-h">Creator</h3>
+              <div class="creator" id="d-creator"></div>
+            </section>
+            <section class="info-block">
+              <h3 class="info-h">Board</h3>
+              <div id="d-board"></div>
+            </section>
+            <section class="info-block">
+              <h3 class="info-h">Details</h3>
+              <dl class="meta" id="d-meta"></dl>
+            </section>
+            <section class="info-block" id="d-seo-block" hidden>
+              <h3 class="info-h">Pinterest SEO description</h3>
+              <p class="muted small" id="d-seo"></p>
+            </section>
+          </aside>
+        </div>
+
+        <section class="related-section">
+          <div class="block-head">
+            <h2 id="d-related-title">Related pins</h2>
+            <span class="muted tiny" id="d-related-mode"></span>
+          </div>
+          <div class="masonry small" id="d-related"></div>
+          <div class="load-more-wrap" id="d-related-more-wrap" hidden>
+            <button class="btn" id="d-related-more" type="button">More related pins</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved image preview -->
+  <div class="overlay" id="lightbox" hidden>
+    <div class="overlay-backdrop" id="lightbox-backdrop"></div>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-cap"></figcaption>
+      <button class="icon-btn close" id="lightbox-close" type="button" aria-label="Close">✕</button>
+    </figure>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

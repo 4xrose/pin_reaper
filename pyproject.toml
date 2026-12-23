@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinscrape"
+version = "0.2.0"
+description = "Search Pinterest by keyword, browse a local image wall, and download pin images via Pinterest's internal web endpoints."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "olliE" }]
+dependencies = ["requests>=2.28", "flask>=3.0"]
+keywords = ["pinterest", "scraper", "images", "download", "gallery"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+pinscrape = "pinscrape.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/4xrose/pin_reaper"
+
+[tool.setuptools]
+packages = ["pinscrape"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+pinscrape = ["web/*.html", "web/*.css", "web/*.js", "web/*.svg"]
